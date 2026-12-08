@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>Token Radar</h1>
+        <p class="tagline">Protocols whose token does not exist yet, ranked by what that token would be worth — priced from the tokens of comparable size that already trade.</p>
+      </div>
+    </div>
+    <div class="stats" id="stats" aria-label="Snapshot summary"></div>
+  </div>
+  <p class="method-strip" id="method-strip"></p>
+</header>
+
+<nav class="tabs" aria-label="Views">
+  <button type="button" class="tab is-on" data-view="board">The board</button>
+  <button type="button" class="tab" data-view="live">Already trading</button>
+  <button type="button" class="tab" data-view="model">How the value is figured</button>
+</nav>
+
+<main>
+  <section id="view-board">
+    <div class="toolbar" role="search">
+      <label class="field grow">Find a protocol
+        <input id="q" type="search" placeholder="Name or slug, e.g. morpho" autocomplete="off">
+      </label>
+      <label class="field">Category
+        <select id="f-cat"></select>
+      </label>
+      <label class="field">Chain
+        <select id="f-chain"></select>
+      </label>
+      <label class="field">Sort by
+        <select id="f-sort">
+          <option value="implied">Implied value</option>
+          <option value="tvl">TVL</option>
+          <option value="multiple">Size-band multiple</option>
+          <option value="change">7d change</option>
+          <option value="age">Time without a token</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
+      <label class="check">
+        <input id="f-watch" type="checkbox"> Watchlist only
+      </label>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="table-wrap">
+      <table class="board" id="board-table">
+        <thead>
+          <tr>
+            <th class="num">#</th>
+            <th>Protocol</th>
+            <th class="num">Implied value</th>
+            <th class="num">Band x</th>
+            <th class="num">TVL</th>
+            <th class="num">7d</th>
+            <th class="num">No token for</th>
+            <th>Chains</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+    <p class="hint">Select any row for its full breakdown — the size band it was priced from, the trading tokens in that band, and its farm plan. Implied value is this model's claim from the snapshot's figures, not a prediction that a token will be issued.</p>
+  </section>
+
+  <section id="view-live" hidden>
+    <p class="lede">These protocols' tokens already trade, so the board never ranks them: it shows the market's own value for them instead. They are also the model's evidence — every size-band multiple on the board is a winsorised log-mean measured from this set.</p>
+    <div class="table-wrap">
+      <table class="board" id="live-table">
+        <thead>
+          <tr>
+            <th>Protocol</th>
+            <th class="num">Market cap</th>
+            <th class="num">TVL</th>
+            <th class="num">Cap / TVL</th>
+            <th class="num">7d</th>
+            <th>Chains</th>
+          </tr>
+        </thead>
+        <tbody id="live-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="view-model" hidden>
+    <div id="model-body"></div>
+  </section>
+
+  <section id="detail" hidden aria-label="Protocol detail"></section>
+</main>
+
+<footer>
+  <p id="source-line"></p>
+  <p>Implied value is the entry's own claim, figured from the snapshot alone. Nothing here is a promise that a protocol will issue a token, or advice to farm it.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
