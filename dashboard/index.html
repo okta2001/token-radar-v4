@@ -1,37 +1,42 @@
 <!doctype html>
+<!-- Token Radar dashboard: a static page. data.js (written beside it by main.ts) carries the
+     whole dataset as window.RADAR; app.js renders it. No fetch, no framework, no network. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Token Radar — pre-token protocols ranked by implied value</title>
-<link rel="stylesheet" href="app.css">
+<link href="app.css" rel="stylesheet">
 </head>
 <body>
+<!-- Masthead: the title, what the board is, and the snapshot's headline numbers. -->
 <header class="masthead">
   <div class="masthead-in">
     <div class="brand">
-      <div class="brand-mark" aria-hidden="true"></div>
+      <div aria-hidden="true" class="brand-mark"></div>
       <div>
         <h1>Token Radar</h1>
         <p class="tagline">Protocols whose token does not exist yet, ranked by what that token would be worth — priced from the tokens of comparable size that already trade.</p>
       </div>
     </div>
-    <div class="stats" id="stats" aria-label="Snapshot summary"></div>
+    <div aria-label="Snapshot summary" class="stats" id="stats"></div>
   </div>
   <p class="method-strip" id="method-strip"></p>
 </header>
 
-<nav class="tabs" aria-label="Views">
-  <button type="button" class="tab is-on" data-view="board">The board</button>
-  <button type="button" class="tab" data-view="live">Already trading</button>
-  <button type="button" class="tab" data-view="model">How the value is figured</button>
+<!-- Tabs: the board, the already-trading set, and the model view. -->
+<nav aria-label="Views" class="tabs">
+  <button class="tab is-on" data-view="board" type="button">The board</button>
+  <button class="tab" data-view="live" type="button">Already trading</button>
+  <button class="tab" data-view="model" type="button">How the value is figured</button>
 </nav>
 
 <main>
+  <!-- The board: filters on top, the ranked table below, one row per protocol. -->
   <section id="view-board">
     <div class="toolbar" role="search">
       <label class="field grow">Find a protocol
-        <input id="q" type="search" placeholder="Name or slug, e.g. morpho" autocomplete="off">
+        <input autocomplete="off" id="q" placeholder="Name or slug, e.g. morpho" type="search">
       </label>
       <label class="field">Category
         <select id="f-cat"></select>
@@ -75,7 +80,8 @@
     <p class="hint">Select any row for its full breakdown — the size band it was priced from, the trading tokens in that band, and its farm plan. Implied value is this model's claim from the snapshot's figures, not a prediction that a token will be issued.</p>
   </section>
 
-  <section id="view-live" hidden>
+  <!-- Already trading: the protocols the board never ranks, at the market's own price. -->
+  <section hidden id="view-live">
     <p class="lede">These protocols' tokens already trade, so the board never ranks them: it shows the market's own value for them instead. They are also the model's evidence — every size-band multiple on the board is a winsorised log-mean measured from this set.</p>
     <div class="table-wrap">
       <table class="board" id="live-table">
@@ -94,11 +100,13 @@
     </div>
   </section>
 
-  <section id="view-model" hidden>
+  <!-- The model view: the formula, the band table, the weights, the backtest. -->
+  <section hidden id="view-model">
     <div id="model-body"></div>
   </section>
 
-  <section id="detail" hidden aria-label="Protocol detail"></section>
+  <!-- The detail view: one protocol's record, breakdown, sensitivity and farm plan. -->
+  <section aria-label="Protocol detail" hidden id="detail"></section>
 </main>
 
 <footer>
